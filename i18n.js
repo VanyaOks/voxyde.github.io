@@ -164,7 +164,6 @@
     document.querySelectorAll('[data-lang]').forEach(function (el) {
       el.setAttribute('aria-pressed', String(el.dataset.lang === lang));
     });
-    document.title = t('title.' + (document.body.dataset.page || 'home'));
   }
 
   function setLang(next) {
