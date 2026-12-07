@@ -19,3 +19,4 @@ start-lan.cmd
 # внутренние документы: в публичном репозитории не нужны
 README.md
 DESIGN.md
+publish.cmd
