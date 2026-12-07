@@ -60,6 +60,11 @@ window.VOXYDE_DATA = {
         "ru": "",
         "en": ""
       }
+    },
+    "mobile": {
+      "left": false,
+      "right": false,
+      "actions": false
     }
   },
   "site": {
