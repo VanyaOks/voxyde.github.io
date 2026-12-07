@@ -68,7 +68,19 @@
       : CONFIG.center + nx * CONFIG.rightSpan;
   }
 
+  var lastSeek = 0;
+
   function seekTo(time) {
+    // на телефоне seek дорогой: двигаемся целыми кадрами (24 fps) и не чаще ~12 раз в секунду
+    if (mobile) {
+      var frame = Math.round(time * 24) / 24;
+      var stamp = performance.now();
+      if (stamp - lastSeek < 70) return;
+      if (Math.abs(video.currentTime - frame) < 0.03) return;
+      lastSeek = stamp;
+      video.currentTime = frame;
+      return;
+    }
     if (video.seeking || Math.abs(video.currentTime - time) < 0.02) return;
     video.currentTime = time;
   }
@@ -99,7 +111,7 @@
       current = neutralOf(toBranch);
     }
 
-    current += (target - current) * 0.16;
+    current += (target - current) * (mobile ? 0.12 : 0.16);
     if (Math.abs(target - current) < 0.004) current = target;
     seekTo(current);
     raf = requestAnimationFrame(tick);
