@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOXYDE — инструментальная тёмная электроника</title>
+<meta name="description" content="VOXYDE — инструментальная тёмная электроника. Дарк-синт, хоррор-синт, агент-метал. Каждый релиз приходит с чем-то играбельным.">
+<meta name="theme-color" content="#040506">
+<meta property="og:title" content="VOXYDE">
+<meta property="og:description" content="Инструментальная тёмная электроника. Дарк-синт / хоррор-синт / агент-метал.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VOXYDE">
+<meta property="og:url" content="https://voxyde.ru/">
+<meta property="og:image" content="https://voxyde.ru/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://voxyde.ru/">
+<link rel="icon" href="icon-256.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="home">
+
+<nav class="nav">
+  <a class="nav-brand" href="index.html"><img class="nav-logo" src="logo.webp" alt="VOXYDE"></a>
+  <div class="nav-links" id="nav-links" data-nav-prefix=""></div>
+  <div class="nav-right">
+    <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Язык">
+      <button type="button" data-lang="ru">RU</button>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <button class="mute" id="mute" type="button" data-i18n-aria="sound.mute" aria-label="Выключить звук" hidden>[ звук: вкл ]</button>
+  </div>
+</nav>
+
+<!-- ============ SITE ============ -->
+<main id="site" tabindex="-1">
+
+  <header class="hero" id="hero">
+    <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+    <video class="hero-frame" id="hero-frame" src="hero/look.mp4" muted playsinline preload="auto" aria-hidden="true" hidden></video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow" id="hero-eyebrow"></p>
+      <h1 class="hero-title" id="hero-title"></h1>
+      <p class="hero-text" id="hero-text"></p>
+    </div>
+    <aside class="hero-aside">
+      <p class="eyebrow" id="hero-right-eyebrow"></p>
+      <h2 class="hero-side-title" id="hero-right-title"></h2>
+      <p class="hero-side-text" id="hero-right-text"></p>
+    </aside>
+    <div class="hero-actions hero-actions--left" id="hero-actions-left"></div>
+    <div class="hero-actions hero-actions--right" id="hero-actions-right"></div>
+  </header>
+
+  <!-- ============ 01 RELEASES ============ -->
+  <section class="section" id="releases" aria-labelledby="h-releases">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="sec.releases">Релизы</p>
+      <h2 id="h-releases" data-i18n="sec.releases.title">Всё, что можно послушать.</h2>
+    </div>
+    <div class="release-list" id="release-list"></div>
+
+    <div class="shelf-head">
+      <p class="eyebrow" data-i18n="shelf.title">Все релизы</p>
+      <p class="mono" data-i18n="shelf.hint">тяни или листай</p>
+    </div>
+    <div class="shelf" id="shelf"></div>
+    <div class="shelf-detail" id="shelf-detail" hidden></div>
+  </section>
+
+  <!-- ============ 02 ABOUT ============ -->
+  <section class="section" id="about" aria-labelledby="h-about">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="sec.about">Об артисте</p>
+      <h2 id="h-about" data-i18n="sec.about.title">О проекте.</h2>
+    </div>
+    <div class="card about-card">
+      <p class="about-bio" id="about-bio"></p>
+      <p class="about-facts mono" id="about-facts"></p>
+    </div>
+  </section>
+
+  <!-- ============ 03 FRAMES ============ -->
+  <section class="section" id="frames-section" aria-labelledby="h-frames" hidden>
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="sec.frames">Кадры</p>
+      <h2 id="h-frames" data-i18n="sec.frames.title">То, что можно увидеть.</h2>
+    </div>
+
+    <div class="grid-2">
+      <!-- заменить .frame-art на <img src="..." alt="...">, когда появятся клипы -->
+      <figure class="card frame">
+        <div class="frame-art" aria-hidden="true"></div>
+        <figcaption><span class="mono"><span data-i18n="frame.clip">кадр</span> 01</span><span class="mono" data-i18n="frame.soon">скоро</span></figcaption>
+      </figure>
+      <figure class="card frame">
+        <div class="frame-art" aria-hidden="true"></div>
+        <figcaption><span class="mono"><span data-i18n="frame.clip">кадр</span> 02</span><span class="mono" data-i18n="frame.soon">скоро</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 04 DONATE ============ -->
+  <section class="section" id="donate" aria-labelledby="h-donate">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="sec.donate">Поддержать</p>
+      <h2 id="h-donate" data-i18n="sec.donate.title">Поддержать проект.</h2>
+    </div>
+    <div class="donate-grid" id="donate-list"></div>
+  </section>
+
+  <!-- ============ 05 CONTACT ============ -->
+  <section class="section" id="contact" aria-labelledby="h-contact">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="sec.contact">Контакты</p>
+      <h2 id="h-contact" data-i18n="sec.contact.title">Связаться.</h2>
+    </div>
+
+    <div class="card contact-card">
+      <p class="bio" data-i18n="contact.lede">Для вопросов по букингу, коллаборациям, лицензированию и прессе.</p>
+      <a class="btn btn--solid contact-mail" id="contact-mail" href="mailto:voxydemusic@gmail.com">voxydemusic@gmail.com</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-blocks">
+      <div class="footer-block">
+        <p class="eyebrow" data-i18n="footer.listen">Слушать</p>
+        <div class="link-row" id="listen-links"></div>
+      </div>
+      <div class="footer-block">
+        <p class="eyebrow" data-i18n="footer.social">Соцсети</p>
+        <div class="link-row" id="social-links"></div>
+      </div>
+    </div>
+    <p class="mono">&copy; <span id="yr">2026</span> VOXYDE</p>
+  </footer>
+
+</main>
+
+<script src="util.js"></script>
+<script src="content.js"></script>
+<script src="i18n.js"></script>
+<script src="render.js"></script>
+<script src="hero/track.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

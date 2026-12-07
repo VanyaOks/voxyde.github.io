@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOXYDE — игры</title>
+<meta name="description" content="Каждый релиз VOXYDE приходит с чем-то играбельным: полноценная игра, минутная игрушка или интерактивная обложка.">
+<meta name="theme-color" content="#040506">
+<meta property="og:title" content="VOXYDE — игры">
+<meta property="og:description" content="Каждый релиз приходит с чем-то играбельным.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VOXYDE">
+<meta property="og:url" content="https://voxyde.ru/games/">
+<meta property="og:image" content="https://voxyde.ru/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://voxyde.ru/games/">
+<link rel="icon" href="../icon-256.png" type="image/png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="games">
+
+<nav class="nav">
+  <a class="nav-brand" href="../index.html"><img class="nav-logo" src="../logo.webp" alt="VOXYDE"></a>
+  <div class="nav-links" id="nav-links" data-nav-prefix="../"></div>
+  <div class="nav-right">
+    <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Язык">
+      <button type="button" data-lang="ru">RU</button>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <header class="page-head">
+    <p class="eyebrow" data-i18n="games.eyebrow">Один трек — одна игра</p>
+    <h1 class="page-title" data-i18n="games.title">Игры по релизам.</h1>
+    <p class="page-lede" data-i18n="games.lede">Каждый релиз приходит с чем-то играбельным: полноценная игра, минутная игрушка или интерактивная обложка. Тот же трек, другое тело.</p>
+  </header>
+
+  <section class="section" aria-label="Игры">
+    <div class="games-grid" id="games-grid"></div>
+
+    <div class="game-note">
+      <p data-i18n="games.note">Эта страница заполняется по мере выхода релизов. Не каждому релизу нужна игра одного размера — слоту достаточно чего-то честного.</p>
+      <p class="mono" data-i18n="games.kinds">игры · игрушки · интерактивные обложки</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Контакты">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="sec.contact">Контакты</p>
+      <h2 data-i18n="games.contact.title">Соберём игру вместе.</h2>
+    </div>
+    <div class="card contact-card">
+      <p class="bio" data-i18n="games.contact.bio">Каждая игра начинается с трека. Хочешь собрать одну вместе или лицензировать звук — напиши.</p>
+      <a class="btn btn--solid contact-mail" href="mailto:voxydemusic@gmail.com">voxydemusic@gmail.com</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-blocks">
+      <div class="footer-block">
+        <p class="eyebrow" data-i18n="footer.listen">Слушать</p>
+        <div class="link-row" id="listen-links"></div>
+      </div>
+      <div class="footer-block">
+        <p class="eyebrow" data-i18n="footer.social">Соцсети</p>
+        <div class="link-row" id="social-links"></div>
+      </div>
+    </div>
+    <p class="mono">&copy; 2026 VOXYDE</p>
+  </footer>
+
+</main>
+
+<script src="../util.js"></script>
+<script src="../content.js"></script>
+<script src="../i18n.js"></script>
+<script src="../render.js"></script>
+</body>
+</html>
