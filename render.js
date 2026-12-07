@@ -317,6 +317,12 @@
         section.classList.remove('hero--art');
         art.style.removeProperty('--hero-image');
       }
+
+      // мобильная версия: какие блоки героя показывать под картинкой
+      var mobileBlocks = hero.mobile || {};
+      section.classList.toggle('hero--m-hide-left', mobileBlocks.left === false);
+      section.classList.toggle('hero--m-hide-right', mobileBlocks.right === false);
+      section.classList.toggle('hero--m-hide-actions', mobileBlocks.actions === false);
     }
   }
 

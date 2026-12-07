@@ -84,8 +84,8 @@ window.VOXYDE_DATA = {
     ],
     "ambient": {
       "mode": "file",
-      "file": "audio/ambient-mx3h283m.mp3",
-      "volume": 0.4
+      "file": "audio/ambient-mxdhhx9l.mp3",
+      "volume": 0.55
     },
     "listen": [
       {

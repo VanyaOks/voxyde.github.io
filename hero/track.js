@@ -27,6 +27,8 @@
   };
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // на телефоне курсора нет: голова поворачивается сама, по таймеру
+  var mobile = window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(max-width: 820px)').matches;
   var ready = false;
   var target = CONFIG.center;
   var current = CONFIG.center;
@@ -77,7 +79,7 @@
     if (leaving) {
       // курсор ушёл из окна: спокойно возвращаемся в центр и стоим
       target = CONFIG.center;
-    } else if (!reduce && now - lastMove > CONFIG.idleDelay) {
+    } else if (!reduce && !mobile && now - lastMove > CONFIG.idleDelay) {
       target = CONFIG.center + Math.sin(now / 1900) * CONFIG.idleDrift;
     }
 
@@ -110,7 +112,27 @@
     video.currentTime = CONFIG.center;
     video.hidden = false;
     hero.classList.add('hero--live');
-    if (!reduce) raf = requestAnimationFrame(tick);
+    if (!reduce) {
+      raf = requestAnimationFrame(tick);
+      if (mobile) startAutoTurns();
+    }
+  }
+
+  /* на телефоне голова живёт сама: раз в несколько секунд поворот и возврат */
+  function startAutoTurns() {
+    var poses = [
+      CONFIG.center - CONFIG.leftSpan * 0.85,
+      CONFIG.center + CONFIG.rightSpan * 0.85,
+      CONFIG.upBase + CONFIG.upSpan * 0.8,
+    ];
+
+    function step() {
+      target = poses[Math.floor(Math.random() * poses.length)];
+      setTimeout(function () { target = CONFIG.center; }, 900 + Math.random() * 900);
+      setTimeout(step, 2900 + Math.random() * 2400);
+    }
+
+    setTimeout(step, 1600);
   }
 
   video.addEventListener('loadeddata', start, { once: true });
@@ -127,7 +149,7 @@
 
   /* слушаем весь документ: курсор над капсулой тоже должен поднимать взгляд */
   document.addEventListener('pointermove', function (event) {
-    if (!ready || reduce) return;
+    if (!ready || reduce || mobile) return;
 
     var rect = hero.getBoundingClientRect();
     if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
